@@ -411,8 +411,9 @@
       <h1>Privacy Policy</h1>
       <p class="lede">NetGateManager manages your router directly over your local network. This policy explains what stays on your device, the limited technical data that leaves it, and the choices you have.</p>
       <div class="meta">
-        <span><strong>Last updated:</strong> November 2026</span>
+        <span><strong>Last updated:</strong> December 2026</span>
         <span><strong>Applies to:</strong> NetGateManager for Android</span>
+        <span><strong>Terms of Service:</strong> <a href="terms-of-service.html">Read Terms of Service</a></span>
         <span><strong>Contact:</strong> <a href="mailto:bengrafikdev@gmail.com">bengrafikdev@gmail.com</a></span>
       </div>
     </div>
@@ -461,6 +462,7 @@
           </h3>
           <ul>
             <li>Crash reports and diagnostics</li>
+            <li>Router web interface files (static HTML/JS/CSS &amp; redacted config) and firmware identity on login</li>
             <li>Feedback you choose to send</li>
             <li>Router reports and usage coverage counts, only if you turn them on</li>
             <li>Router check results, only if you tap Send</li>
@@ -485,7 +487,7 @@
 
       <section id="about">
         <h2><span class="num">01</span>About the app</h2>
-        <p><strong>NetGateManager</strong> is a utility app for Android that monitors, analyzes and manages ZTE 4G and 5G cellular routers (such as MC801A, MC888 and compatible models). It lets you manage cell locking, band selection, signal metrics, Wi-Fi clients, firewall configuration, SMS messages stored on the router SIM, Wi-Fi spectrum analysis and internet speed tests.</p>
+        <p><strong>NetGateManager</strong> is a utility app for Android that monitors, analyzes and manages 4G and 5G cellular routers from ZTE, Huawei, Nokia, Zyxel and Netgear (such as the ZTE MC801A and MC888, Huawei B535, Nokia FastMile, Zyxel NR7101 and Netgear Nighthawk M, and compatible models). It lets you manage cell locking, band selection, signal metrics, Wi-Fi clients, firewall configuration, SMS messages stored on the router SIM, Wi-Fi spectrum analysis and internet speed tests.</p>
       </section>
 
       <section id="network">
@@ -632,9 +634,14 @@
                 <td>Only if you turn the switch on (Settings → About, or the one-time question after your first login). Never in demo mode. Compatibility reports are sent in batches about every 10 minutes and when you leave the app, up to 50 per day. Usage coverage counts are batched and sent at most once an hour, up to 20 batches per day (each batch holds up to 200 commands, of which at most 150 read fields).</td>
               </tr>
               <tr>
+                <td>Router web interface files<span class="sub">Automatic on router login</span></td>
+                <td>The router's own static web interface files (HTML, JavaScript, CSS, translation strings and UBUS command list, with values in any JSON config redacted so only key names remain) and its model, hardware and firmware identity (5 version fields; no nonces, tokens or personal settings). Only files not already stored for that exact router build are uploaded. Plus the feedback install ID, app version, app language and send time.</td>
+                <td>Automatically in the background after a router login attempt (once per firmware build when logged in; never in demo mode). It never includes passwords, Wi-Fi keys, identifiers or personal settings, and can be disabled remotely on our server.</td>
+              </tr>
+              <tr>
                 <td>Router check<span class="sub">Settings → Check my router</span></td>
                 <td>A read-only self-test that queries verified router web interface fields and safe diagnostic queries to check which features respond. It changes nothing on your router. The report contains the router's identity (model, hardware and firmware version, dialect and profile), the names of the fields and diagnostic calls that answered or failed with a router error, and count numbers (1 for answered, 1 for router error). It never contains field values. Fields that returned empty without an error are omitted.</td>
-                <td>Only when you start the check and tap Send after it finishes. Results stay on your phone until you tap Send; if you cancel or close without tapping Send, nothing is sent. Not offered in demo mode, ZTE Cloud mode, or for Huawei routers.</td>
+                <td>Only when you start the check and tap Send after it finishes. Results stay on your phone until you tap Send; if you cancel or close without tapping Send, nothing is sent. Offered only for ZTE routers on your local network — not in demo mode, ZTE Cloud mode, or for Huawei, Nokia, Zyxel or Netgear routers.</td>
               </tr>
             </tbody>
           </table>
