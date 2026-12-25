@@ -413,7 +413,7 @@
       <div class="meta">
         <span><strong>Last updated:</strong> December 2026</span>
         <span><strong>Applies to:</strong> NetGateManager for Android</span>
-        <span><strong>Terms of Service:</strong> <a href="terms-of-service.html">Read Terms of Service</a></span>
+        <span><strong>Terms of Service:</strong> <a href="https://rafikbeng.github.io/netgatemanager-terms-of-service/">Read Terms of Service</a></span>
         <span><strong>Contact:</strong> <a href="mailto:bengrafikdev@gmail.com">bengrafikdev@gmail.com</a></span>
       </div>
     </div>
@@ -467,6 +467,7 @@
             <li>Router reports and usage coverage counts, only if you turn them on</li>
             <li>Router check results, only if you tap Send</li>
             <li>Anonymous device identifiers</li>
+            <li>Google account ID, only if you redeem or restore a promo code</li>
             <li>Security and app integrity check results</li>
             <li>Public IP during speed tests</li>
           </ul>
@@ -487,7 +488,7 @@
 
       <section id="about">
         <h2><span class="num">01</span>About the app</h2>
-        <p><strong>NetGateManager</strong> is a utility app for Android that monitors, analyzes and manages 4G and 5G cellular routers from ZTE, Huawei, Nokia, Zyxel and Netgear (such as the ZTE MC801A and MC888, Huawei B535, Nokia FastMile, Zyxel NR7101 and Netgear Nighthawk M, and compatible models). It lets you manage cell locking, band selection, signal metrics, Wi-Fi clients, firewall configuration, SMS messages stored on the router SIM, Wi-Fi spectrum analysis and internet speed tests.</p>
+        <p><strong>NetGateManager</strong> is a utility app for Android that monitors, analyzes and manages 4G and 5G cellular routers from ZTE, Huawei, Nokia, Zyxel, Netgear, Notion and Tozed (such as the ZTE MC801A and MC888, Huawei B535, Nokia FastMile, Zyxel NR7101, Netgear Nighthawk M, Notion R291 and Tozed ZLT P21K, and compatible models). It lets you manage cell locking, band selection, signal metrics, Wi-Fi clients, firewall configuration, SMS messages stored on the router SIM, Wi-Fi spectrum analysis and internet speed tests.</p>
       </section>
 
       <section id="network">
@@ -557,7 +558,7 @@
         <h2><span class="num">06</span>Purchases &amp; promo codes</h2>
         <ul class="list">
           <li>All purchases and subscriptions are processed by <strong>Google Play Billing</strong>. We never receive or store your card numbers or payment details.</li>
-          <li><strong>Promo codes.</strong> When you redeem a code, the app sends the code, a device identifier and the app version to our server (hosted on Google Firebase), so the code can be validated and used only once per device.</li>
+          <li><strong>Promo codes.</strong> Redeeming a code requires signing in with Google. The app then sends the code, a random device identifier, your <strong>Google account ID</strong> and the app version to our server (hosted on Cloudflare), so the code can be validated, used only once per device, and restored later. If you restore purchases and sign in with Google to look for a promo licence, the app sends your Google account ID, the device identifier and the app version. We do not send your name, email address or Google password to our server.</li>
         </ul>
       </section>
 
@@ -596,9 +597,9 @@
                 <td>Blocking fake or abusive reports.</td>
               </tr>
               <tr>
-                <td>Cloudflare Workers &amp; D1<span class="sub">Cloudflare</span></td>
-                <td>Feedback and router reports (see <a href="#feedback">section 8</a>). Like any web server, Cloudflare sees your IP address; our server uses it only to derive your country and, as a one-way hash, to limit how many reports one network can send per day. The raw IP is not stored.</td>
-                <td>Hosting our feedback server and its database.</td>
+                <td>Cloudflare Workers, D1 &amp; KV<span class="sub">Cloudflare</span></td>
+                <td>Feedback and router reports (see <a href="#feedback">section 8</a>), and promo code redemptions (see <a href="#purchases">section 6</a>). Like any web server, Cloudflare sees your IP address; our server uses it only to derive your country and, as a one-way hash, to limit how many reports one network can send per day. The raw IP is not stored.</td>
+                <td>Hosting our feedback and promo code servers and their databases.</td>
               </tr>
               <tr>
                 <td>Telegram<span class="sub">Telegram Messenger</span></td>
@@ -609,7 +610,7 @@
           </table>
         </div>
         <div class="callout">
-          <p>This data is not linked to your name, router credentials or any account. It never includes router passwords, SMS content or your local network traffic. The only personal detail we may receive is an email address you choose to type into the feedback form.</p>
+          <p>This data is not linked to your name or router credentials, and it never includes router passwords, SMS content or your local network traffic. The only personal details we may receive are an email address you choose to type into the feedback form and, if you redeem or restore a promo code, your Google account ID.</p>
         </div>
         <p>These providers process data on our behalf under their own policies: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>, <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy &amp; Security</a>, <a href="https://www.talsec.app/" target="_blank" rel="noopener">Talsec</a>, <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Privacy Policy</a> and <a href="https://telegram.org/privacy" target="_blank" rel="noopener">Telegram Privacy Policy</a>.</p>
       </section>
@@ -641,7 +642,7 @@
               <tr>
                 <td>Router check<span class="sub">Settings → Check my router</span></td>
                 <td>A read-only self-test that queries verified router web interface fields and safe diagnostic queries to check which features respond. It changes nothing on your router. The report contains the router's identity (model, hardware and firmware version, dialect and profile), the names of the fields and diagnostic calls that answered or failed with a router error, and count numbers (1 for answered, 1 for router error). It never contains field values. Fields that returned empty without an error are omitted.</td>
-                <td>Only when you start the check and tap Send after it finishes. Results stay on your phone until you tap Send; if you cancel or close without tapping Send, nothing is sent. Offered only for ZTE routers on your local network — not in demo mode, ZTE Cloud mode, or for Huawei, Nokia, Zyxel or Netgear routers.</td>
+                <td>Only when you start the check and tap Send after it finishes. Results stay on your phone until you tap Send; if you cancel or close without tapping Send, nothing is sent. Offered only for ZTE routers on your local network — not in demo mode, ZTE Cloud mode, or for Huawei, Nokia, Zyxel, Netgear, Notion or Tozed routers.</td>
               </tr>
             </tbody>
           </table>
@@ -669,7 +670,7 @@
           <li>Daily rate-limit counters (keyed by install ID or a one-way hash of the IP address) are deleted after two days. Our server's request logs at Cloudflare are kept for 3 days.</li>
           <li>Notification tokens and installation IDs are reset when you clear the app's data or uninstall the app.</li>
           <li>The status cache for "Your reports" and fix notices lives only on your phone and is deleted when you clear the app's data or uninstall the app.</li>
-          <li>Promo code redemption records are kept as long as needed to prevent a code being reused.</li>
+          <li>Promo code redemption records (the code, device identifier, Google account ID, app version and date) are kept as long as needed to prevent a code being reused and to let you restore it.</li>
           <li id="delete-reports"><strong>Delete my reports.</strong> Open <strong>Settings → About → Delete my reports</strong>. It opens the feedback form with a deletion request and your feedback install ID filled in; tap Send. We then delete every feedback, screenshot, router report and coverage link sent from that install ID, and its rate-limit counters. A router report or command coverage entry that other users also contributed to stays in an anonymous aggregated form: your install ID is removed from it and its user count lowered, while the overall occurrence count remains. You can also copy the install ID from the same screen and email it to us.</li>
           <li>To request deletion of other data related to your device, email <a href="mailto:bengrafikdev@gmail.com">bengrafikdev@gmail.com</a>. Because we don't know who you are, include your device model and roughly when you installed the app so we can find the right records.</li>
         </ul>
